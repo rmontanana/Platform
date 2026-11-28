@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-11-28
+
+### Changed
+
+- **Move to `bayesnet/1.5.1` and `pyclassifiers/1.1.2`** (the same PyClassifiers built on it). BayesNet 1.5.1 limits its prediction threads to the CPUs the process may use (the affinity mask on Linux) instead of 95% of every CPU of the node. Models, their versions and their results are those of 1.1.7.
+- **Times of the boosted ensembles on shared nodes are lower and no longer depend on the size of the node.** With 1.1.7 and earlier, a process given 8 CPUs on a 384 CPU node created hundreds of thousands of threads per fold: `times_train` of `XBAODE` was 3.2 to 5.7 times higher than with the limit at 8 CPUs, and that of `XBA2DE` 1.8 to 3.3 times; `XA1DE` and `XA2DE` were not affected. Times measured with earlier versions on large nodes are not comparable with these.
+- `BAYESNET_MAX_THREADS` sets the limit explicitly. `b_grid` processes launched with `mpirun --bind-to none` see every CPU of the job, so either bind them (`--map-by slot:PE=<n> --bind-to hwthread`) or set the variable (`mpirun -x BAYESNET_MAX_THREADS ...`). See `docs/troubleshooting.md`.
+- `TestPlatform` expects Platform 1.1.8 and BayesNet 1.5.1.
+
 ## [1.1.7] - 2026-11-28
 
 ### Added

@@ -15,7 +15,7 @@
 TEST_CASE("Test Platform version", "[Platform]")
 {
     std::string version = { platform_project_version.begin(), platform_project_version.end() };
-    REQUIRE(version == "1.1.7");
+    REQUIRE(version == "1.1.8");
 }
 TEST_CASE("Test Folding library version", "[Folding]")
 {
@@ -25,7 +25,7 @@ TEST_CASE("Test Folding library version", "[Folding]")
 TEST_CASE("Test BayesNet version", "[BayesNet]")
 {
     std::string version = bayesnet::TAN().getVersion();
-    REQUIRE(version == "1.5.0");
+    REQUIRE(version == "1.5.1");
 }
 TEST_CASE("Test mdlp version", "[mdlp]")
 {

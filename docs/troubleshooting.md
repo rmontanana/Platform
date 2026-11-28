@@ -111,6 +111,26 @@ mpirun -np 4 b_grid search -m <model>
 (One process works technically but defeats the purpose; `np=1` may also be
 rejected depending on the MPI build.)
 
+### Slow boosted models (`XBAODE`, `XBA2DE`, `BoostAODE`, `BoostA2DE`) on a cluster
+
+BayesNet predicts with a pool of threads, and the boosted ensembles predict in
+every iteration. Since BayesNet 1.5.1 (Platform 1.1.8) the pool is 95% of the
+CPUs the process may run on, so under Slurm (`--cpus-per-task`) or `taskset`
+nothing has to be done. Two cases need attention:
+
+- `mpirun --bind-to none`: every process sees all the CPUs of the job. Bind
+  the processes or set the limit:
+
+  ```bash
+  mpirun -np 40 --map-by slot:PE=8 --bind-to hwthread b_grid experiment ...
+  BAYESNET_MAX_THREADS=8 mpirun -np 40 -x BAYESNET_MAX_THREADS b_grid experiment ...
+  ```
+
+- Platform 1.1.7 and earlier: the pool was 95% of every CPU of the node,
+  whatever the process was given, and `OMP_NUM_THREADS` was not looked at. On
+  a node with hundreds of CPUs training a boosted model took several times
+  longer. Upgrade; the results are the same.
+
 ### `prterun detected that one or more processes exited with non-zero status`
 
 A worker crashed — usually a data/model mismatch (see the tensor-type errors

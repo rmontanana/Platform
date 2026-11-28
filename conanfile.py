@@ -5,7 +5,7 @@ from conan.tools.cmake import CMakeToolchain, CMakeDeps, cmake_layout
 
 class PlatformConan(ConanFile):
     name = "platform"
-    version = "1.1.7"
+    version = "1.1.8"
     
     # Binary configuration
     settings = "os", "compiler", "build_type", "arch"
@@ -21,11 +21,11 @@ class PlatformConan(ConanFile):
         self.requires("folding/2.0.0")
         self.requires("fimdlp/3.0.1")
         self.requires("arff-files/2.0.0")
-        self.requires("bayesnet/1.5.0")
-        # pyclassifiers/1.1.1 is built on bayesnet/1.5.0. Its python_abi and
+        self.requires("bayesnet/1.5.1")
+        # pyclassifiers/1.1.2 is built on bayesnet/1.5.1. Its python_abi and
         # boost_version options name the external CPython and Boost it is built
         # and used with; the Makefile detects and passes them.
-        self.requires("pyclassifiers/1.1.1")
+        self.requires("pyclassifiers/1.1.2")
         self.requires("libxlsxwriter/1.2.2")
         
     def build_requirements(self):

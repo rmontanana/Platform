@@ -4,7 +4,7 @@ SHELL := /bin/bash
 
 f_release = build_Release
 f_debug = build_Debug
-app_targets = b_best b_list b_main b_manage b_grid b_results
+app_targets = b_best b_env b_list b_main b_manage b_grid b_results
 test_targets = unit_tests_platform
 # Set the number of parallel jobs to the number of available processors minus 7
 CPUS := $(shell getconf _NPROCESSORS_ONLN 2>/dev/null \

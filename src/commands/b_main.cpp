@@ -1,4 +1,5 @@
 #include <argparse/argparse.hpp>
+#include "common/Version.h"
 #include "main/Experiment.h"
 #include "main/ArgumentsExperiment.h"
 #include "config_platform.h"
@@ -9,6 +10,9 @@ using json = nlohmann::ordered_json;
 
 int main(int argc, char** argv)
 {
+    if (platform::versionRequested(argc, argv)) {
+        return 0;
+    }
     argparse::ArgumentParser program("b_main", { platform_project_version.begin(), platform_project_version.end() });
     auto arguments = platform::ArgumentsExperiment(program, platform::experiment_t::NORMAL);
     arguments.add_arguments();

@@ -2,6 +2,7 @@
 #include <map>
 #include <argparse/argparse.hpp>
 #include <nlohmann/json.hpp>
+#include "common/Version.h"
 #include "main/Models.h"
 #include "main/modelRegister.h"
 #include "common/Paths.h"
@@ -58,6 +59,9 @@ void list_results(argparse::ArgumentParser& program)
 
 int main(int argc, char** argv)
 {
+    if (platform::versionRequested(argc, argv)) {
+        return 0;
+    }
     argparse::ArgumentParser program("b_list", { platform_project_version.begin(), platform_project_version.end() });
     //
     // datasets subparser

@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <fstream>
 #include <vector>
+#include "common/Version.h"
 #include "nlohmann/json.hpp"
 #include "argparse/argparse.hpp"
 #include "common/Paths.h"
@@ -19,6 +20,9 @@ void header(const std::string& message, int length, const std::string& symbol)
 }
 int main(int argc, char* argv[])
 {
+    if (platform::versionRequested(argc, argv)) {
+        return 0;
+    }
     argparse::ArgumentParser program("b_results", { platform_project_version.begin(), platform_project_version.end() });
     program.add_description("Check the results files and optionally fixes them.");
     program.add_argument("--fix").help("Fix any errors in results").default_value(false).implicit_value(true);

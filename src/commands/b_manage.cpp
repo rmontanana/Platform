@@ -2,6 +2,7 @@
 #include <utility>
 #include <iostream>
 #include <sys/ioctl.h>
+#include "common/Version.h"
 #include "common/Paths.h"
 #include <argparse/argparse.hpp>
 #include "manage/ManageScreen.h"
@@ -57,6 +58,9 @@ void handleResize(int sig)
 
 int main(int argc, char** argv)
 {
+    if (platform::versionRequested(argc, argv)) {
+        return 0;
+    }
     auto program = argparse::ArgumentParser("b_manage", { platform_project_version.begin(), platform_project_version.end() });
     manageArguments(program, argc, argv);
     std::string model = program.get<std::string>("model");

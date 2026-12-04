@@ -1,6 +1,7 @@
 #include <sstream>
 #include <locale>
 #include "best/BestScore.h"
+#include "common/CLocale.h"
 #include "ReportExcel.h"
 namespace platform {
     ReportExcel::ReportExcel(json data_, bool compare, lxw_workbook* workbook, lxw_worksheet* worksheet) : ReportBase(data_, compare), ExcelFile(workbook, worksheet)
@@ -39,7 +40,7 @@ namespace platform {
 
     void ReportExcel::header()
     {
-        auto loc = std::locale("es_ES");
+        auto loc = numberLocale();
         std::cout.imbue(loc);
         std::stringstream oss;
         std::string message = data["model"].get<std::string>() + " ver. " + data["version"].get<std::string>() + " " +

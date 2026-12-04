@@ -106,6 +106,7 @@ The examples assume the executables are on your `PATH`. Running an experiment wr
 
 | Command | Purpose | Guide |
 | --- | --- | --- |
+| `b_env` | Create and check the `.env` configuration and its datasets. | [b_env](docs/b_env.md) |
 | `b_list` | List datasets and inspect results for a dataset. | [b_list](docs/b_list.md) |
 | `b_main` | Run cross-validated classification experiments. | [b_main](docs/b_main.md) |
 | `b_grid` | Search hyperparameters and run experiments using MPI. | [b_grid](docs/b_grid.md) |

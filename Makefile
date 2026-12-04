@@ -1,10 +1,10 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: env env-python env-boost init clean coverage setup help build test clean debug release buildr buildd install dependency testp testb clang-uml example
+.PHONY: check-tools env env-python env-boost init clean coverage setup help build test clean debug release buildr buildd install dependency testp testb clang-uml example
 
 f_release = build_Release
 f_debug = build_Debug
-app_targets = b_best b_list b_main b_manage b_grid b_results
+app_targets = b_best b_env b_list b_main b_manage b_grid b_results
 test_targets = unit_tests_platform
 # Set the number of parallel jobs to the number of available processors minus 7
 CPUS := $(shell getconf _NPROCESSORS_ONLN 2>/dev/null \
@@ -86,9 +86,29 @@ define compile_target
 	@echo ">>> Done"
 endef
 
-env: $(env_python) $(env_boost) ## Build what is missing of the Python 3.12 environment and the Boost.Python that the Python classifiers need
+check-tools: ## Check that the tools the build needs are installed, and say which ones are missing
+	@missing=""; \
+	need() { command -v "$$1" >/dev/null 2>&1 || missing="$$missing\n  - $$2"; }; \
+	cxx="$${CXX:-c++}"; \
+	need "$$cxx" "a C++20 compiler ($$cxx not found; g++ >= 11 or clang >= 14)"; \
+	need "$${CC:-cc}" "a C compiler ($${CC:-cc} not found)"; \
+	need cmake "cmake"; \
+	need cmp "cmp (package diffutils)"; \
+	need conan "conan 2 (pip install conan)"; \
+	need "$(DEV_PYTHON)" "$(DEV_PYTHON), to run the bootstrap scripts"; \
+	if ! command -v mpicxx >/dev/null 2>&1 && [ -z "$$MPI_HOME" ]; then \
+		missing="$$missing\n  - MPI: mpicxx is not in PATH (install openmpi and openmpi-devel; where modules are used: module load mpi/openmpi-$$(uname -m))"; \
+	fi; \
+	if command -v conan >/dev/null 2>&1 && ! conan profile path default >/dev/null 2>&1; then \
+		missing="$$missing\n  - a default Conan profile (conan profile detect)"; \
+	fi; \
+	if [ -n "$$missing" ]; then \
+		printf "*** Platform cannot be built yet. Missing:$$missing\n*** See docs/installation.md\n" >&2; exit 1; \
+	fi
 
-env-python:
+env: check-tools $(env_python) $(env_boost) ## Build what is missing of the Python 3.12 environment and the Boost.Python that the Python classifiers need
+
+env-python: check-tools
 	@if [ ! -x "$(PYTHON)" ]; then \
 		echo ">>> Creating $(ENV_DIR) with a uv-managed CPython $(PY_ABI)..."; \
 		base=$$($(DEV_PYTHON) scripts/bootstrap_python.py --base "$(DEPS_DIR)") || exit 1; \
@@ -140,11 +160,12 @@ install: env ## Copy binary files to bin folder
 	@echo "*******************************************"
 	@echo ">>> Copying files to $(dest)"
 	@echo "*******************************************"
+	@mkdir -p "$(dest)"
 	@for item in $(app_targets); do \
 		echo ">>> Copying $$item" ; \
-		cp $(f_release)/src/$$item $(dest) || { \
-            echo "*** Error copying $$item" ; \
-        } ; \
+		cp $(f_release)/src/$$item "$(dest)/" || { \
+			echo "*** Error copying $$item" ; exit 1 ; \
+		} ; \
 	done
 
 dependency: ## Create a dependency graph diagram of the project (build/dependency.png)

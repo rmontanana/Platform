@@ -16,10 +16,19 @@ A repository-root `.env.example` is provided as a template.
 the program stops with:
 
 ```
-File .env not found
+File .env not found in /home/user/my_experiment
+Platform reads its configuration from the directory it is run from: create it there with b_env
 ```
 
-Copy `.env.example` to `.env` and adapt it:
+Only `--version` works without it. Create the file with [`b_env`](b_env.md),
+which asks for each key and checks the result and the datasets:
+
+```bash
+b_env            # create or update .env
+b_env --check    # check the one there is
+```
+
+or copy `.env.example` to `.env` and adapt it:
 
 ```bash
 cp .env.example .env

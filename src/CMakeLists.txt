@@ -19,6 +19,15 @@ add_executable(
 # Boost.Python, Boost.NumPy and Python arrive through pyclassifiers::pyclassifiers.
 target_link_libraries(b_best Boost::boost pyclassifiers::pyclassifiers bayesnet::bayesnet argparse::argparse fimdlp::fimdlp torch::torch libxlsxwriter::libxlsxwriter)
 
+# b_env
+add_executable(b_env commands/b_env.cpp
+    common/Datasets.cpp common/Dataset.cpp common/Discretization.cpp
+    main/Models.cpp
+    experimental_clfs/DecisionTree.cpp
+    experimental_clfs/AdaBoost.cpp
+)
+target_link_libraries(b_env pyclassifiers::pyclassifiers bayesnet::bayesnet argparse::argparse fimdlp::fimdlp torch::torch)
+
 # b_grid
 set(grid_sources GridSearch.cpp GridData.cpp GridExperiment.cpp GridBase.cpp )
 list(TRANSFORM grid_sources PREPEND grid/)

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `b_env`: creates `.env` by asking for each key, and checks the configuration and that its datasets can be read (`--check`, `--yes`, `--set`, `--load-all`, `--force`).
+- `make check-tools`, run before every build target: lists the tools that are missing (compilers, cmake, cmp, conan and its default profile, MPI).
+
+### Fixed
+
+- The reports no longer need the system locale `es_ES`: `b_list results` and the Excel report failed where it is not installed.
+- `--version` works in a directory without `.env`, in every command.
+- `make install` creates the destination folder.
+- `.env.example` lacked `discretize_algo` and `smooth_strat`, which are required.
+
+### Changed
+
+- The message for a missing `.env` says where it was looked for and how to create it.
+
 ## [1.1.8] - 2026-11-28
 
 ### Changed

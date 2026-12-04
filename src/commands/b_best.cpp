@@ -1,5 +1,6 @@
 #include <iostream>
 #include <argparse/argparse.hpp>
+#include "common/Version.h"
 #include "main/Models.h"
 #include "main/modelRegister.h"
 #include "common/Paths.h"
@@ -38,6 +39,9 @@ void manageArguments(argparse::ArgumentParser& program)
 
 int main(int argc, char** argv)
 {
+    if (platform::versionRequested(argc, argv)) {
+        return 0;
+    }
     argparse::ArgumentParser program("b_best", { platform_project_version.begin(), platform_project_version.end() });
     manageArguments(program);
     std::string model, dataset, score, folder;

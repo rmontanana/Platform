@@ -22,6 +22,7 @@ folder, so the numbers and layout match what you will see.
 |---|------|----------------|
 | 1 | [installation.md](installation.md) | Prerequisites, building, installing, testing |
 | 2 | [configuration.md](configuration.md) | The `.env` file, datasets folder, project layout |
+| 2b | [b_env.md](b_env.md) | Create and check the `.env` file |
 | 3 | [b_main.md](b_main.md) | Run a classification experiment |
 | 4 | [b_grid.md](b_grid.md) | Hyperparameter grid search (MPI) |
 | 5 | [b_best.md](b_best.md) | Best results, comparisons, Friedman test |
@@ -42,6 +43,7 @@ Platform ships six executable files, all built from `src/commands/`:
 
 | Command | Purpose |
 |---------|---------|
+| `b_env`     | Create the `.env` configuration by answering questions, and check it and the datasets. |
 | `b_main`    | Run the main experiment (cross-validated classification). |
 | `b_grid`    | Grid search over hyperparameters, in parallel with MPI. |
 | `b_best`    | Get and compare the best results; Friedman test; Excel/TeX export. |
@@ -95,8 +97,9 @@ of every `.env` key.
 make init            # install dependencies with Conan
 make debug           # build (or: make release)
 
-# 2. Prepare an experiments folder with .env and datasets/ (see configuration.md)
+# 2. Prepare an experiments folder with datasets/ and create its .env (see configuration.md)
 cd my_experiment
+b_env
 
 # 3. See your datasets
 b_list datasets

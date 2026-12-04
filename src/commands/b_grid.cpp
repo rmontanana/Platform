@@ -4,6 +4,7 @@
 #include <map>
 #include <nlohmann/json.hpp>
 #include <mpi.h>
+#include "common/Version.h"
 #include "main/Models.h"
 #include "main/ArgumentsExperiment.h"
 #include "common/Paths.h"
@@ -274,6 +275,9 @@ void experiment(argparse::ArgumentParser& program)
 }
 int main(int argc, char** argv)
 {
+    if (platform::versionRequested(argc, argv)) {
+        return 0;
+    }
     //
     // Manage arguments
     //

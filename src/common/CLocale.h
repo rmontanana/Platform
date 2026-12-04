@@ -9,6 +9,12 @@ namespace platform {
         char do_thousands_sep() const { return '.'; }
         std::string do_grouping() const { return "\03"; }
     };
+    // Locale with the separators of Platform's reports (1.234,56). It does not
+    // depend on the locales installed in the system.
+    inline std::locale numberLocale()
+    {
+        return std::locale(std::locale::classic(), new separation);
+    }
     class ConfigLocale {
     public:
         explicit ConfigLocale()

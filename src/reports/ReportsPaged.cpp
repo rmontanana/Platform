@@ -1,10 +1,11 @@
 #include "common/Colors.h"
+#include "common/CLocale.h"
 #include "ReportsPaged.h"
 
 namespace platform {
     ReportsPaged::ReportsPaged()
     {
-        loc = std::locale("es_ES.UTF-8");
+        loc = numberLocale();
         oss.imbue(loc);
     }
     std::string ReportsPaged::getOutput() const

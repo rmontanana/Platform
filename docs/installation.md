@@ -18,6 +18,16 @@ Install these before building:
 Python 3.12, the Python classifiers and Boost are **not** prerequisites: the
 Makefile builds them inside the repository.
 
+Conan needs a default profile the first time (`conan profile detect`), and the
+bootstrap of the Python environment uses `cmp` (package `diffutils`, absent in
+minimal container images). `make check-tools`, which every build target runs
+first, lists whatever is missing before anything is downloaded or compiled.
+
+Conan builds from source the dependencies that have no binary for your
+profile, BayesNet among them, with one job per CPU; each job can take about
+2 GB of RAM. With less memory than that, limit the jobs:
+`echo "tools.build:jobs=4" >> ~/.conan2/global.conf`.
+
 ### MPI
 
 * **Linux:** install `openmpi` and `openmpi-devel`. If your distro uses
